@@ -351,7 +351,8 @@ class FPhysXCPUDispatcherSingleThread : public PxCpuDispatcher
 	{
 		SCOPE_CYCLE_COUNTER(STAT_PhysXSingleThread);
 		CSV_SCOPED_TIMING_STAT_EXCLUSIVE(Physics);
-
+		Task.release(); // this is needed to make sure the server doesn't get stuck loading on BeginTearingDown
+		return; // This seems to be taking a ton of server cpu time and doesn't seem to be doing anything important.
 		TaskStack.Push(&Task);
 		if (TaskStack.Num() > 1)
 		{

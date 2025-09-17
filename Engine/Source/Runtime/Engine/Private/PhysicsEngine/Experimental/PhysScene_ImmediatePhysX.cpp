@@ -377,7 +377,8 @@ class FPhysXCPUDispatcherSingleThread : public PxCpuDispatcher
 	virtual void submitTask(PxBaseTask& Task) override
 	{
 		SCOPE_CYCLE_COUNTER(STAT_PhysXSingleThread);
-
+		Task.release(); // this is needed to make sure the server doesn't get stuck loading on BeginTearingDown
+		return; // This seems to be taking a ton of server cpu time and doesn't seem to be doing anything important.
 		TaskStack.Push(&Task);
 		if (TaskStack.Num() > 1)
 		{
